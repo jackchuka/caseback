@@ -4,7 +4,7 @@ import { canvasTexture } from '../../../../src/scene/exterior/kit/canvas';
 import { dateWindowOf } from '../../../../src/scene/exterior/kit/dial';
 import { H } from './params';
 
-const rect = (p: THREE.Path, cx: number, w: number, h: number, ccw: boolean) => {
+const rect = <P extends THREE.Path>(p: P, cx: number, w: number, h: number, ccw: boolean) => {
   const pts: Array<[number, number]> = [[cx - w / 2, -h / 2], [cx + w / 2, -h / 2], [cx + w / 2, h / 2], [cx - w / 2, h / 2]];
   const ordered = ccw ? pts : [...pts].reverse();
   p.moveTo(...ordered[0]!);
@@ -29,7 +29,7 @@ export function hamiltonDial(m: MovementFrame): ExteriorLayer[] {
   const layers: ExteriorLayer[] = [{ geometry: disc, material: 'dial', name: 'dial' }];
 
   const b = H.dateFrame;
-  const frame = rect(new THREE.Shape(), win.x, win.width + 2 * b, win.height + 2 * b, true) as THREE.Shape;
+  const frame = rect(new THREE.Shape(), win.x, win.width + 2 * b, win.height + 2 * b, true);
   frame.holes.push(rect(new THREE.Path(), win.x, win.width, win.height, false));
   const bt = H.dateFrameHeight / 3;
   // Built with its top toward +Z, so after the turn to face the front its bevelled face stands off the dial.

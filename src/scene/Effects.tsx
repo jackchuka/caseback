@@ -52,7 +52,9 @@ function FocusOutline({ caliber, theme }: { caliber: Caliber; theme: Theme }) {
     const meshes: THREE.Object3D[] = [];
     if (focus !== null) {
       for (const e of registry.values()) {
-        if (focusKey(e.part) === focus) e.group.traverse((o) => void ((o as THREE.Mesh).isMesh && meshes.push(o)));
+        if (focusKey(e.part) === focus) e.group.traverse((o) => {
+          if ((o as { isMesh?: boolean }).isMesh) meshes.push(o);
+        });
       }
     }
     setSelection(meshes);
