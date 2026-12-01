@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 
 // The movement's textures paint on a canvas, which the node test environment lacks; these checks don't need them.
@@ -35,7 +35,8 @@ describe('movement materials', () => {
     const make = w.exterior.materials()['dial-lume'];
     if (!make) continue;
     it(`${w.id}: dial lume matches the hands' lume`, () => {
-      const d = make() as THREE.MeshPhysicalMaterial;
+      const d = make();
+      assert(d instanceof THREE.MeshPhysicalMaterial);
       expect(d.color.getHex()).toBe(m.lume.color.getHex());
       expect(d.emissive.getHex()).toBe(m.lume.emissive.getHex());
       expect(d.emissiveIntensity).toBe(m.lume.emissiveIntensity);

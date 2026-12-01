@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 
 // The movement's textures paint on a canvas, which the node test environment lacks; the colours don't need them.
@@ -18,7 +18,8 @@ const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))
 
 describe('Khaki Field materials', () => {
   it('paints the dial lume the colour of the movement lume the hands use', () => {
-    const dial = hamiltonMaterials()['dial-lume']!() as THREE.MeshPhysicalMaterial;
+    const dial = hamiltonMaterials()['dial-lume']!();
+    assert(dial instanceof THREE.MeshPhysicalMaterial);
     expect(dial.color.getHex()).toBe(createMaterials().lume.color.getHex());
   });
   it('paints the three dial zones a neutral silver, the hour ring lightest and the track darkest', () => {
@@ -34,7 +35,8 @@ describe('Khaki Field materials', () => {
     expect(hsl(centre).l).toBeGreaterThan(hsl(track).l);
   });
   it('gives the dial a brushed metal sheen: a sunray centre and turned rings, not flat paint', () => {
-    const dial = hamiltonMaterials()['dial']!() as THREE.MeshPhysicalMaterial;
+    const dial = hamiltonMaterials()['dial']!();
+    assert(dial instanceof THREE.MeshPhysicalMaterial);
     // Part metal: fully metallic, it mirrors the dark studio and goes grey.
     expect(dial.metalness).toBeGreaterThanOrEqual(0.2);
     expect(dial.metalness).toBeLessThanOrEqual(0.5);

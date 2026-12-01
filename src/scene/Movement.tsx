@@ -32,7 +32,7 @@ function fadeTo(entry: RegistryEntry, target: number) {
     m.depthWrite = m.opacity > 0.5;
   }
   const see = (entry.materials[0]?.opacity ?? 1) > 0.5;
-  for (const child of entry.group.children) (child as THREE.Mesh).raycast = see ? THREE.Mesh.prototype.raycast : ignoreRaycast;
+  for (const child of entry.group.children) child.raycast = see ? THREE.Mesh.prototype.raycast : ignoreRaycast;
 }
 
 // A watch replaces the geometry of the movement's hour and minute hands (keyed by part id) with its own, sized to
@@ -152,8 +152,8 @@ export function Movement({ caliber, handLayers, discMaterials, timeOverride, chi
       if (entry.part.shape.kind === 'bridge') fadeTo(entry, xray ? XRAY_OPACITY : 1);
       if (isRotor) fadeTo(entry, rotorState === 'xray' ? ROTOR_XRAY_OPACITY : 1);
       // three.js raycasts ignore `visible`, so hidden parts must opt out explicitly.
-      if (!entry.group.visible) for (const child of entry.group.children) (child as THREE.Mesh).raycast = ignoreRaycast;
-      else if (!isRotor && entry.part.shape.kind !== 'bridge') for (const child of entry.group.children) (child as THREE.Mesh).raycast = THREE.Mesh.prototype.raycast;
+      if (!entry.group.visible) for (const child of entry.group.children) child.raycast = ignoreRaycast;
+      else if (!isRotor && entry.part.shape.kind !== 'bridge') for (const child of entry.group.children) child.raycast = THREE.Mesh.prototype.raycast;
     }
   });
 

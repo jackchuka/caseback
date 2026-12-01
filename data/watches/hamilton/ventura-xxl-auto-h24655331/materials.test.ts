@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { assert, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 
 // The dial and grille paint on a canvas, which the node test environment lacks; the recipes don't need it.
@@ -9,7 +9,8 @@ const { venturaMaterials } = await import('./materials');
 describe('Ventura materials', () => {
   const own = venturaMaterials();
   it('cuts the grille by alpha test, opaque, so the movement shows through without sorting', () => {
-    const grille = own['dial-grille']!() as THREE.MeshPhysicalMaterial;
+    const grille = own['dial-grille']!();
+    assert(grille instanceof THREE.MeshPhysicalMaterial);
     expect(grille.alphaTest).toBeGreaterThan(0);
     expect(grille.alphaMap).not.toBeNull();
     expect(grille.transparent).toBe(false);
